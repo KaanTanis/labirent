@@ -1,0 +1,93 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labirent • _kaan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ee;color:#142d30;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--green:#007964;--line:#dde2dc}
+main{width:min(1010px,95%);margin:0 auto;padding:20px 0 28px}
+header,.row,.tools,.legend,.play{display:flex;align-items:center;gap:8px}header,.row{justify-content:space-between}
+header{border-bottom:1px solid #d4dad4;padding-bottom:13px;margin-bottom:18px}header b{font-size:22px;letter-spacing:-1px}header small{color:var(--green);font:12px monospace}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-1.6px;line-height:1.2}h2{font-size:19px;letter-spacing:-.5px}
+p,small{color:#566c6b;font-size:13px}button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
+button,select{cursor:pointer;border:1px solid #d6deda;border-radius:9px;background:white;padding:9px 12px;font-size:14px;font-weight:550;min-height:38px}
+button:hover,select:hover{background:#edf5f1}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e68c47}
+button[aria-pressed=true]{background:#163236;color:white;border-color:#163236}
+.layout{display:grid;grid-template-columns:1.32fr 1fr;gap:16px;margin-top:16px}
+section{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 4px 12px #122e2804}
+.tools{flex-wrap:wrap;gap:5px}.tools button{flex:1;padding:7px 6px;white-space:nowrap}.tools b{margin-right:4px}
+#board{position:relative;display:grid;grid-template-columns:repeat(7,1fr);aspect-ratio:1;width:min(100%,52vh);margin:14px auto;border:6px solid #162f33;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;background:#edf1e9}
+#board button{border:none;border-radius:0;min-height:0;padding:0;background:transparent;box-shadow:inset 0 0 0 .6px #d3dcd3;cursor:crosshair;position:relative}
+#board button:hover{background:#b9ded3}#board button.wall{background:#223e42;box-shadow:inset 0 0 0 .7px #183439}
+#board button.wall:hover{background:#34595e}#board button:focus-visible{outline-offset:-3px}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.legend{justify-content:center;flex-wrap:wrap;gap:16px;font-size:13px}.legend b{font-size:17px}
+.teal{color:var(--green)}.orange{color:#c85110}.blue{color:#5360b4}
+#help{text-align:center;margin-top:6px;min-height:19px}
+aside{display:flex;flex-direction:column;gap:12px}aside section{display:grid;gap:12px}
+#model{width:100%}.mini{font-size:12px;color:#546664;padding:6px 9px;min-height:32px}
+#state{font-size:14px;font-weight:600;background:#e4f5ed;color:#00604e;border-radius:9px;padding:10px 12px}
+#state.bad{color:#9e391b;background:#ffede3}.play button{font-size:17px;padding:8px 13px}
+#run{background:#007964;color:white;flex:1;font-size:15px;border-color:#007964}#run:hover{background:#006251}
+input[type=range]{width:100%;margin:0;cursor:pointer}.num{font:600 14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#scores{display:grid;gap:11px}.score{display:grid;grid-template-columns:71px 1fr 76px;align-items:center;gap:9px;font-size:14px}
+.score strong{text-align:right;font:13px ui-monospace,monospace}.score.win{color:var(--green);font-weight:bold}
+.track{background:#eef1ed;height:9px;border-radius:5px;overflow:hidden}.track i{display:block;background:#96aaa6;height:100%;border-radius:5px}.win i{background:#00826d}
+.ref{border-top:1px solid var(--line);padding-top:12px;font-size:14px;display:flex;align-items:center;gap:6px}
+.ref input{width:17px;height:17px;margin:0 3px 0 0}#dist{margin-left:auto}
+footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){.layout{grid-template-columns:1fr}main{width:min(96%,560px);padding-top:10px}section{padding:13px}header{margin-bottom:12px}.title{flex-wrap:wrap}#board{width:min(100%,440px)}.tools button{font-size:13px}.title select{flex:1}.legend{gap:10px}aside{gap:10px}.tools b{margin-right:1px}header small{font-size:11px}}
+#dimensions,#vision{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+#dimensions{margin-top:16px}#dimensions input{width:64px;padding:8px 4px;border-radius:8px;border:1px solid #cbd7d1;text-align:center;background:white}
+#dimensions button{background:#163236;color:white}#vision{justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+#vision label{display:flex;align-items:center;font-weight:600;gap:4px}#view{width:17px;height:17px}#visibility{color:#007964;font-size:13px}
+#scroll{overflow:auto;max-height:65vh;margin:12px 0}#board{margin:0 auto;touch-action:none}
+.layout{grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr)}.layout>section{min-width:0}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.title .tools{width:100%}.title select{min-width:120px}#dimensions{gap:6px}#dimensions label{font-size:12px}#dimensions input{width:48px}#dimensions button{font-size:12px;padding:5px}#scroll{max-height:58vh}}
+#teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}#teams button{display:grid;text-align:left;gap:4px;padding:10px;color:#142d30;min-width:0}
+#old b{color:#007964}#new b{color:#a02d80}#teams #old[aria-pressed=true]{background:#e8f7ef;border:1px solid #007964}#teams #new[aria-pressed=true]{background:#fff0fa;border:1px solid #a02d80}
+#teams small{font-size:12px}#mode{width:100%;min-width:0}#model{width:auto;max-width:72%;font-size:13px}aside section{gap:9px}
+#state{font-size:13px}#method{font-size:12px}#vision span{font-size:12px}#vision{gap:3px}
+@media(min-width:801px){.layout{align-items:start}main{width:min(1120px,96%)}}
+#model,#second{max-width:49%;width:49%;min-width:0;font-size:13px}
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:5px}#routes[hidden]{display:none}#routes div{background:#f3f5f3;padding:6px 9px;font-size:13px;border-radius:7px}#routes .selected{background:#fae6f4;color:#87205e;font-weight:600}#routes .blocked{color:#aa451b;background:#fff2e7}
+</style>
+<main>
+<header><b>_kaan</b><small>003 &nbsp; / &nbsp; TRANSFORMER &nbsp; · &nbsp; <span id="size">7 × 7</span></small></header>
+<div class="row title"><h1>Labirent atölyesi</h1>
+<div class="tools"><select id="examples" aria-label="Örnek labirent"><option>07 · İlk harita</option><option>07 · Tek duvar</option><option>01 · Ters yön</option><option>Son labirent</option><option>66 · Yeni rota</option><option>15×15 · Test 1</option><option>15×15 · Test 2</option><option>21×21 · Test 1</option><option>31×31 · Test 1</option><option>15×15 · Çıkmaz 53</option><option disabled>Özel çizim</option></select>
+<button id="random">Rastgele</button><button id="clear">Boş harita</button></div></div>
+<form id="dimensions">
+<label>Genişlik <input type="number" id="width" value="15" min="5" max="51" required></label>
+<span>×</span><label>Yükseklik <input type="number" id="height" value="15" min="5" max="51" required></label>
+<button type="submit">Yeni ızgara</button><small>5–51 kare · Boş haritayla başla</small></form>
+<div class="layout">
+<section>
+<div class="tools" id="tools"><button data-t="#"><b>▦</b> Duvar</button><button data-t="."><b>□</b> Sil</button><button data-t="S"><b>◎</b> Başlangıç</button><button data-t="G"><b>⚑</b> Çıkış</button><button id="undo" title="Son çizimi geri al" aria-label="Geri al">↶</button></div>
+<div id="scroll"><div id="board" aria-label="Labirent çizim alanı"></div></div>
+<div class="legend"><span><b class="teal">●</b> <span id="legendA">Karma</span> <b style="color:#ad3d8c">●</b> <span id="legendB">İz</span></span><span><b class="teal">◎</b> Başlangıç</span><span><b class="orange">⚑</b> Çıkış</span><span><b class="blue">┄</b> En kısa yol</span></div>
+<div id="vision"><label><input type="checkbox" id="view" checked> 13 × 13 görüş alanı</label><span id="visibility"></span></div>
+<p id="help"></p>
+</section>
+<aside>
+<section>
+<div class="row"><h2>Model yarışı</h2><select id="speed" class="mini" aria-label="Oynatma hızı"><option value="1500">0,5×</option><option value="750" selected>1× hız</option><option value="375">2×</option><option value="150">5×</option><option value="75">10×</option></select></div>
+<select id="mode" aria-label="Arama yöntemi"><option value="raw" selected>Standart yarış</option><option value="dfs">Geri dönüş · Çıkışa kadar</option><option value="full">Tam tarama · Tüm erişilebilir kareler</option></select>
+<div id="teams"><button id="old"><b>● İlk model</b><span></span><small></small></button><button id="new"><b>● Karma model</b><span></span><small></small></button></div>
+<div class="row"><select id="model" aria-label="Yeşil model"></select><select id="second" aria-label="Mor model"><option value="rota">Rota · Yeni</option><option value="iz">İz</option><option value="karma">Karma</option></select></div>
+<p id="method"></p>
+<div id="state" role="status"></div>
+<div class="play"><button id="reset" title="Başa dön" aria-label="Başa dön">↺</button><button id="prev" title="Önceki adım" aria-label="Önceki adım">←</button><button id="run"></button><button id="next" title="Sonraki adım" aria-label="Sonraki adım">→</button></div>
+<div class="row"><span id="count" class="num"></span><small id="pos"></small></div>
+<input id="slider" type="range" min="0" value="0" aria-label="Hamle seç">
+</section>
+<section>
+<div class="row"><h2 id="decision">Sıradaki karar</h2><span id="choice" class="num teal"></span></div>
+<div id="scores"></div><div id="routes" hidden></div>
+<p id="explain"></p>
+<label class="ref"><input type="checkbox" id="ref">En kısa yolu göster <b id="dist" class="blue"></b></label>
+<p id="note"></p>
+</section>
+</aside></div>
+<footer><small>← → Adım &nbsp; · &nbsp; Boşluk Oynat / duraklat &nbsp; · &nbsp; En fazla <span id="cap">40</span> hamle</small><div class="tools"><button id="save" class="mini">Haritayı indir</button><button id="load" class="mini">Dosyadan aç</button><input type="file" hidden id="file" accept=".txt,text/plain"></div></footer>
+<p style="text-align:center"><a style="color:#007964;font-weight:600" href="https://github.com/KaanTanis/labirent">Kaynak kodu ve deney kayıtları ↗</a></p>
+</main>
+<script>/*KOD*/</script></html>

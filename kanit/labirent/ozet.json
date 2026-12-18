@@ -1,0 +1,81 @@
+{
+  "ana-0": {
+    "duvar": 912,
+    "cikis": 48,
+    "limit": 40,
+    "en_kisa": 37
+  },
+  "ana-10": {
+    "duvar": 663,
+    "cikis": 337,
+    "en_kisa": 330
+  },
+  "ana-100": {
+    "duvar": 230,
+    "cikis": 770,
+    "en_kisa": 708
+  },
+  "ana-500": {
+    "cikis": 872,
+    "duvar": 128,
+    "en_kisa": 812
+  },
+  "ana-1000": {
+    "cikis": 881,
+    "duvar": 119,
+    "en_kisa": 829
+  },
+  "ana-2000": {
+    "cikis": 907,
+    "duvar": 93,
+    "en_kisa": 845
+  },
+  "ana-kural": {
+    "limit": 164,
+    "cikis": 836,
+    "en_kisa": 552
+  },
+  "once-kural": {
+    "limit": 34,
+    "cikis": 206,
+    "en_kisa": 117
+  },
+  "duvar-kural": {
+    "limit": 54,
+    "cikis": 186,
+    "en_kisa": 90
+  },
+  "ters-kural": {
+    "cikis": 57,
+    "limit": 43,
+    "en_kisa": 0
+  },
+  "elle-kural": {
+    "cikis": 1,
+    "en_kisa": 1
+  },
+  "ana-3000": {
+    "duvar": 100,
+    "cikis": 900,
+    "en_kisa": 813
+  },
+  "once-3000": {
+    "duvar": 22,
+    "cikis": 218,
+    "en_kisa": 193
+  },
+  "duvar-3000": {
+    "duvar": 46,
+    "cikis": 194,
+    "en_kisa": 172
+  },
+  "ters-3000": {
+    "cikis": 69,
+    "duvar": 31,
+    "en_kisa": 56
+  },
+  "elle-3000": {
+    "cikis": 1,
+    "en_kisa": 1
+  }
+}
