@@ -17,7 +17,14 @@ Depoyu indirip `Labirent.html` dosyasını tarayıcıda aç. Model ağırlıklar
 
 [4.500 labirentlik deneyde](kanit/rota/yaris.csv) İz 4.162, Rota 4.500 kez çıkışa ulaştı. Rota bunların 3.788’inde en kısa yolu buldu. Sonuçlar bu deney kümesine ait. [Yöntem ve sınırlar](kanit/rota/README.md)
 
-Tosun’un yedi eğitim aşaması aynı yeşil kareyle gösterilir. İz yeşil daire, Karma eflatun, Rota mor daireyle işaretlenir.
+Tosun’un yedi eğitim aşaması aynı yeşil kareyle gösterilir. İz mavi, Karma eflatun, Rota mor daireyle işaretlenir. Renkler yarış sırasına göre değişmez.
+
+| Model | Renk | Kod |
+|---|---|---|
+| Tosun | Yeşil | `#007964` |
+| Karma | Eflatun | `#AD3587` |
+| İz | Mavi | `#125EB5` |
+| Rota | Mor | `#6145B4` |
 
 ## Kayıtları doğrula
 

@@ -20,11 +20,11 @@ section{background:#fff;border:1px solid var(--line);border-radius:19px;padding:
 #board button.wall:hover{background:#34595e}#board button:focus-visible{outline-offset:-3px}
 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .legend{justify-content:center;flex-wrap:wrap;gap:16px;font-size:13px}.legend b{font-size:17px}
-.teal{color:var(--green)}.orange{color:#c85110}.blue{color:#5360b4}
+.teal{color:var(--green)}.orange{color:#c85110}.blue{color:#53636a}
 #help{text-align:center;margin-top:6px;min-height:19px}
 aside{display:flex;flex-direction:column;gap:12px}aside section{display:grid;gap:12px}
 #model{width:100%}.mini{font-size:12px;color:#546664;padding:6px 9px;min-height:32px}
-#state{font-size:14px;font-weight:600;background:#e4f5ed;color:#00604e;border-radius:9px;padding:10px 12px}
+#state{font-size:14px;font-weight:600;background:#e9eeee;color:#304449;border-radius:9px;padding:10px 12px}
 #state.bad{color:#9e391b;background:#ffede3}.play button{font-size:17px;padding:8px 13px}
 #run{background:#007964;color:white;flex:1;font-size:15px;border-color:#007964}#run:hover{background:#006251}
 input[type=range]{width:100%;margin:0;cursor:pointer}.num{font:600 14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
@@ -48,7 +48,7 @@ footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-w
 #state{font-size:13px}#method{font-size:12px}#vision span{font-size:12px}#vision{gap:3px}
 @media(min-width:801px){.layout{align-items:start}main{width:min(1120px,96%)}}
 #model,#second{max-width:49%;width:49%;min-width:0;font-size:13px}
-#routes{display:grid;grid-template-columns:1fr 1fr;gap:5px}#routes[hidden]{display:none}#routes div{background:#f3f5f3;padding:6px 9px;font-size:13px;border-radius:7px}#routes .selected{background:#fae6f4;color:#87205e;font-weight:600}#routes .blocked{color:#aa451b;background:#fff2e7}
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:5px}#routes[hidden]{display:none}#routes div{background:#f3f5f3;padding:6px 9px;font-size:13px;border-radius:7px}#routes .selected{background:color-mix(in srgb,var(--team) 9%,white);color:var(--team);font-weight:600}#routes .blocked{color:#aa451b;background:#fff2e7}
 </style>
 <main>
 <header><b>_kaan</b><small>003 &nbsp; / &nbsp; TRANSFORMER &nbsp; · &nbsp; <span id="size">7 × 7</span></small></header>
@@ -63,7 +63,7 @@ footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-w
 <section>
 <div class="tools" id="tools"><button data-t="#"><b>▦</b> Duvar</button><button data-t="."><b>□</b> Sil</button><button data-t="S"><b>◎</b> Başlangıç</button><button data-t="G"><b>⚑</b> Çıkış</button><button id="undo" title="Son çizimi geri al" aria-label="Geri al">↶</button></div>
 <div id="scroll"><div id="board" aria-label="Labirent çizim alanı"></div></div>
-<div class="legend"><span><b class="teal">●</b> <span id="legendA">İz</span> <b style="color:#6145b4">●</b> <span id="legendB">Rota</span></span><span><b class="teal">◎</b> Başlangıç</span><span><b class="orange">⚑</b> Çıkış</span><span><b class="blue">┄</b> En kısa yol</span></div>
+<div class="legend"><span><b style="color:#125eb5">●</b> <span id="legendA">İz</span> <b style="color:#6145b4">●</b> <span id="legendB">Rota</span></span><span><b class="teal">◎</b> Başlangıç</span><span><b class="orange">⚑</b> Çıkış</span><span><b class="blue">┄</b> En kısa yol</span></div>
 <div id="vision"><label><input type="checkbox" id="view" checked> 13 × 13 görüş alanı</label><span id="visibility"></span></div>
 <p id="help"></p>
 </section>

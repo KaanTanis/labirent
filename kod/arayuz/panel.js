@@ -27,7 +27,7 @@ function line(a,color,dash,width){
  return '<polyline points="'+a.map(p=>x(p)+','+y(p)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 let races=[],focusId=1,total=0,painted='';
-const palette={Tosun:'#007964',Karma:'#ad3587','İz':'#007964',Rota:'#6145b4'};
+const palette={Tosun:'#007964',Karma:'#ad3587','İz':'#125eb5',Rota:'#6145b4'};
 const colors=[],labels=[];
 function draw(){
  const full=$('mode').value==='full',raw=$('mode').value==='raw',end=n>=total;
@@ -54,7 +54,7 @@ function draw(){
    art+='<path transform="translate('+(x(pos)+yonler[d][1]*l)+' '+(y(pos)+yonler[d][0]*l)+')" d="M-16 -16L16 16M16 -16L-16 16" stroke="#ff684b" stroke-width="10" stroke-linecap="round"/>';
   }
  });
- if($('ref').checked&&path.length)art+=line(path,'#5862b4','10 13',7);
+ if($('ref').checked&&path.length)art+=line(path,'#53636a','10 13',7);
  const left=Math.max(0,x(p)-650),top=Math.max(0,y(p)-650),right=Math.min(W*100,x(p)+650),bottom=Math.min(H*100,y(p)+650);
  const outside=Math.abs(x(g)-x(p))>600||Math.abs(y(g)-y(p))>600;
  $('visibility').textContent=labels[focusId]+' · '+(outside?'Hedef dışarıda, uzaklık ve yön biliniyor':'Hedef görüş içinde');
@@ -89,7 +89,11 @@ function draw(){
  $('decision').textContent=labels[focusId]+(finished?' · Son karar':' · Sıradaki karar');
  $('choice').textContent=d==null?'—':(active.geri?.[i]?'Geri ':'')+arrows[d]+' '+names[d];
  $('scores').style.setProperty('--green',colors[focusId]);
- $('choice').style.color=colors[focusId];
+ for(const id of ['choice','decision','visibility'])$(id).style.color=colors[focusId];
+ $('routes').style.setProperty('--team',colors[focusId]);
+ const winner=isFinite(best)&&arrived[0]!==arrived[1]?colors[arrived.indexOf(best)]:'';
+ $('state').style.color=winner;
+ $('state').style.background=winner?'color-mix(in srgb,'+winner+' 8%,white)':'';
  $('scores').innerHTML=!v?'':v.map((val,j)=>'<div class="score '+(j===d?'win':'')+'"><span>'+arrows[j]+' '+names[j]+'</span><div class="track"><i style="width:'+100*val+'%;'+(j===d?'background:'+colors[focusId]:'')+'"></i></div><strong>'+(val<.00005?'&lt; %0,01':'%'+(val*100).toFixed(2).replace('.',','))+'</strong></div>').join('');
  $('explain').textContent=raw?'En yüksek payı alan yön uygulanır. Duvara çarpmak turu bitirir.':'Bu konumdan görüş içinde ulaşılabilen '+active.tarama[t]+' kare tarandı. Çubuklar ham model puanlarını, ok uygulanan yönü gösterir.';
  const planView=labels[focusId]==='Rota';
@@ -125,6 +129,7 @@ function restart(){
   const legend=$(i?'legendB':'legendA').previousElementSibling;
   legend.textContent=icon;
   legend.style.color=colors[i];
+  $(i?'legendB':'legendA').style.color=colors[i];
   $(i?'new':'old').style.setProperty('--team',colors[i]);
   $(i?'second':'model').style.color=colors[i];
   $(i?'new':'old').querySelector('b').textContent=icon+' '+labels[i]+' modeli';
