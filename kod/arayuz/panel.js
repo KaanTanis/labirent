@@ -18,7 +18,7 @@ function grid(){
 
 svg.setAttribute('viewBox','0 0 '+W*100+' '+H*100);board.append(svg);
 }
-for(const step of Object.keys(agirlik).filter(k=>/^\d+$/.test(k)))$('model').add(new Option(step==='0'?'Eğitimsiz model':Number(step).toLocaleString('tr-TR')+' güncelleme'+(step==='3000'?' · Son model':''),step));
+for(const step of Object.keys(agirlik).filter(k=>/^\d+$/.test(k)))$('model').add(new Option('Tosun · '+(step==='0'?'Eğitimsiz':Number(step).toLocaleString('tr-TR')+' güncelleme'),step));
 $('model').add(new Option('Karma','karma'));
 $('model').add(new Option('İz','iz'));
 $('model').value='iz';
@@ -27,7 +27,8 @@ function line(a,color,dash,width){
  return '<polyline points="'+a.map(p=>x(p)+','+y(p)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 let races=[],focusId=1,total=0,painted='';
-const colors=['#007964','#ad3587'],labels=['Karma','İz'];
+const palette={Tosun:'#007964',Karma:'#ad3587','İz':'#007964',Rota:'#6145b4'};
+const colors=[],labels=[];
 function draw(){
  const full=$('mode').value==='full',raw=$('mode').value==='raw',end=n>=total;
  const s=map.indexOf('S'),g=map.indexOf('G'),active=races[focusId];
@@ -65,7 +66,7 @@ function draw(){
  art+='<g transform="translate('+x(g)+' '+y(g)+')"><circle r="41" fill="#ffdfba"/><path d="M-15 24V-24H23L12 -8L23 6H-15" fill="#dc601f" stroke="#9d4215" stroke-width="4"/></g>';
  coords.forEach((q,k)=>{
   const overlap=coords[0]===coords[1],d=races[k].hamle[n];
-  art+='<g transform="translate('+(x(q)+(overlap?(k?21:-21):0))+' '+y(q)+') scale('+(overlap?.8:1)+')"><circle r="26" fill="'+colors[k]+'" stroke="white" stroke-width="5"/>'+(d==null?'<circle r="7" fill="white"/>':'<path d="M-12 9L0 -11L12 9" transform="rotate('+90*d+')" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>')+'</g>';
+  art+='<g transform="translate('+(x(q)+(overlap?(k?21:-21):0))+' '+y(q)+') scale('+(overlap?.8:1)+')">'+(labels[k]==='Tosun'?'<rect x="-25" y="-25" width="50" height="50" rx="9"':'<circle r="26"')+' fill="'+colors[k]+'" stroke="white" stroke-width="5"/>'+(d==null?'<circle r="7" fill="white"/>':'<path d="M-12 9L0 -11L12 9" transform="rotate('+90*d+')" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>')+'</g>';
  });
  const opts=active.plans?.[n];
  if(opts&&n<active.hamle.length&&p!==g){
@@ -87,6 +88,7 @@ function draw(){
  const i=finished?t-1:t,d=active.hamle[i],v=active.puan[i];
  $('decision').textContent=labels[focusId]+(finished?' · Son karar':' · Sıradaki karar');
  $('choice').textContent=d==null?'—':(active.geri?.[i]?'Geri ':'')+arrows[d]+' '+names[d];
+ $('scores').style.setProperty('--green',colors[focusId]);
  $('choice').style.color=colors[focusId];
  $('scores').innerHTML=!v?'':v.map((val,j)=>'<div class="score '+(j===d?'win':'')+'"><span>'+arrows[j]+' '+names[j]+'</span><div class="track"><i style="width:'+100*val+'%;'+(j===d?'background:'+colors[focusId]:'')+'"></i></div><strong>'+(val<.00005?'&lt; %0,01':'%'+(val*100).toFixed(2).replace('.',','))+'</strong></div>').join('');
  $('explain').textContent=raw?'En yüksek payı alan yön uygulanır. Duvara çarpmak turu bitirir.':'Bu konumdan görüş içinde ulaşılabilen '+active.tarama[t]+' kare tarandı. Çubuklar ham model puanlarını, ok uygulanan yönü gösterir.';
@@ -117,8 +119,15 @@ function restart(){
  const mode=$('mode').value;
  const keys=[$('model').value,$('second').value];
  keys.forEach((key,i)=>{
-  labels[i]=key==='karma'?'Karma':key==='iz'?'İz':key==='rota'?'Rota':'İlk';
-  $(i?'new':'old').querySelector('b').textContent='● '+labels[i]+' modeli';
+  labels[i]=key==='karma'?'Karma':key==='iz'?'İz':key==='rota'?'Rota':'Tosun';
+  colors[i]=palette[labels[i]];
+  const icon=labels[i]==='Tosun'?'■':'●';
+  const legend=$(i?'legendB':'legendA').previousElementSibling;
+  legend.textContent=icon;
+  legend.style.color=colors[i];
+  $(i?'new':'old').style.setProperty('--team',colors[i]);
+  $(i?'second':'model').style.color=colors[i];
+  $(i?'new':'old').querySelector('b').textContent=icon+' '+labels[i]+' modeli';
   $(i?'legendB':'legendA').textContent=labels[i];
  });
  races=keys.map(key=>{

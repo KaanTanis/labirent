@@ -43,7 +43,7 @@ footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-w
 .layout{grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr)}.layout>section{min-width:0}
 @media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.title .tools{width:100%}.title select{min-width:120px}#dimensions{gap:6px}#dimensions label{font-size:12px}#dimensions input{width:48px}#dimensions button{font-size:12px;padding:5px}#scroll{max-height:58vh}}
 #teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}#teams button{display:grid;text-align:left;gap:4px;padding:10px;color:#142d30;min-width:0}
-#old b{color:#007964}#new b{color:#a02d80}#teams #old[aria-pressed=true]{background:#e8f7ef;border:1px solid #007964}#teams #new[aria-pressed=true]{background:#fff0fa;border:1px solid #a02d80}
+#teams b{color:var(--team)}#teams button[aria-pressed=true]{background:color-mix(in srgb,var(--team) 8%,white);border:1px solid var(--team)}
 #teams small{font-size:12px}#mode{width:100%;min-width:0}#model{width:auto;max-width:72%;font-size:13px}aside section{gap:9px}
 #state{font-size:13px}#method{font-size:12px}#vision span{font-size:12px}#vision{gap:3px}
 @media(min-width:801px){.layout{align-items:start}main{width:min(1120px,96%)}}
@@ -63,7 +63,7 @@ footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-w
 <section>
 <div class="tools" id="tools"><button data-t="#"><b>▦</b> Duvar</button><button data-t="."><b>□</b> Sil</button><button data-t="S"><b>◎</b> Başlangıç</button><button data-t="G"><b>⚑</b> Çıkış</button><button id="undo" title="Son çizimi geri al" aria-label="Geri al">↶</button></div>
 <div id="scroll"><div id="board" aria-label="Labirent çizim alanı"></div></div>
-<div class="legend"><span><b class="teal">●</b> <span id="legendA">Karma</span> <b style="color:#ad3d8c">●</b> <span id="legendB">İz</span></span><span><b class="teal">◎</b> Başlangıç</span><span><b class="orange">⚑</b> Çıkış</span><span><b class="blue">┄</b> En kısa yol</span></div>
+<div class="legend"><span><b class="teal">●</b> <span id="legendA">İz</span> <b style="color:#6145b4">●</b> <span id="legendB">Rota</span></span><span><b class="teal">◎</b> Başlangıç</span><span><b class="orange">⚑</b> Çıkış</span><span><b class="blue">┄</b> En kısa yol</span></div>
 <div id="vision"><label><input type="checkbox" id="view" checked> 13 × 13 görüş alanı</label><span id="visibility"></span></div>
 <p id="help"></p>
 </section>
@@ -71,8 +71,8 @@ footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-w
 <section>
 <div class="row"><h2>Model yarışı</h2><select id="speed" class="mini" aria-label="Oynatma hızı"><option value="1500">0,5×</option><option value="750" selected>1× hız</option><option value="375">2×</option><option value="150">5×</option><option value="75">10×</option></select></div>
 <select id="mode" aria-label="Arama yöntemi"><option value="raw" selected>Standart yarış</option><option value="dfs">Geri dönüş · Çıkışa kadar</option><option value="full">Tam tarama · Tüm erişilebilir kareler</option></select>
-<div id="teams"><button id="old"><b>● İlk model</b><span></span><small></small></button><button id="new"><b>● Karma model</b><span></span><small></small></button></div>
-<div class="row"><select id="model" aria-label="Yeşil model"></select><select id="second" aria-label="Mor model"><option value="rota">Rota · Yeni</option><option value="iz">İz</option><option value="karma">Karma</option></select></div>
+<div id="teams"><button id="old"><b>● İz modeli</b><span></span><small></small></button><button id="new"><b>● Rota modeli</b><span></span><small></small></button></div>
+<div class="row"><select id="model" aria-label="Birinci model"></select><select id="second" aria-label="İkinci model"><option value="rota">Rota · Yeni</option><option value="iz">İz</option><option value="karma">Karma</option></select></div>
 <p id="method"></p>
 <div id="state" role="status"></div>
 <div class="play"><button id="reset" title="Başa dön" aria-label="Başa dön">↺</button><button id="prev" title="Önceki adım" aria-label="Önceki adım">←</button><button id="run"></button><button id="next" title="Sonraki adım" aria-label="Sonraki adım">→</button></div>

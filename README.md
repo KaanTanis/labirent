@@ -10,12 +10,14 @@ Depoyu indirip `Labirent.html` dosyasını tarayıcıda aç. Model ağırlıklar
 
 ## Modeller nasıl karar veriyor?
 
-- [İlk model](kod/labirent.py) 7×7 labirentlerde eğitilen bir Transformer. Bir sonraki yönü puanlıyor.
+- [Tosun](kod/labirent.py) duvara toslaya toslaya adını aldı. 7×7 labirentlerde eğitilen bir Transformer. Bir sonraki yönü puanlıyor.
 - [Karma](kod/karma.py) farklı boyutlardan örneklerle eğitildi.
 - [İz](kod/iz.py) geçmiş hamlelerden gelen bilgiyi kullanıyor.
 - [Rota](kod/arayuz/rota.js) gözlenen haritayı bellekte tutuyor. Arama algoritması kodla yazıldı. Eşit uzunluktaki seçenekleri sıralamak için [öğrenilen katsayılar](kanit/rota/agirlik.json) kullanılıyor.
 
 [4.500 labirentlik deneyde](kanit/rota/yaris.csv) İz 4.162, Rota 4.500 kez çıkışa ulaştı. Rota bunların 3.788’inde en kısa yolu buldu. Sonuçlar bu deney kümesine ait. [Yöntem ve sınırlar](kanit/rota/README.md)
+
+Tosun’un yedi eğitim aşaması aynı yeşil kareyle gösterilir. İz yeşil daire, Karma eflatun, Rota mor daireyle işaretlenir.
 
 ## Kayıtları doğrula
 
