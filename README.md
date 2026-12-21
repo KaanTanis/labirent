@@ -1,48 +1,62 @@
 # Labirent · _kaan 003
 
-[Labirent atölyesini aç](https://labirent.kaantanis.com/)
+[Atölyeyi aç](https://labirent.kaantanis.com/) · [Videoyu izle](https://youtu.be/UZSiFroF2JI) · [Mimari](MIMARI.md) · [Katkı rehberi](CONTRIBUTING.md) · [MIT](LICENSE)
 
-Bizim kardeşleri biraz da sen gezdir. Bir duvar çiz, başlangıcı ve bayrağı yerleştir, sonra iki modeli aynı haritada yarıştır. En kısa yolu bulabildiler mi? Tek bir duvarı değiştirip tekrar dene.
+Bir kavşakta iki yol da aynı uzunlukta görünüyorsa hangisini seçersin? Bu projede küçük bir Transformer’ın kararlarını, geçmiş hamleleri hatırlayan bir modelle ve gördüğü haritayı adım adım güncelleyen bir planlayıcıyla karşılaştırabilirsin.
 
-## Kurmadan çalıştır
+## İlk deneyini yap
 
-Depoyu indirip `Labirent.html` dosyasını tarayıcıda aç. Model ağırlıkları sayfanın içinde. Hesaplama cihazında yapılır. Sağ ve sol oklarla hamleleri inceleyebilir, boşluk tuşuyla oynatıp durdurabilirsin.
+1. [Labirent atölyesini](https://labirent.kaantanis.com/) aç veya depoyu indirip `Labirent.html` dosyasına çift tıkla. Ağırlıklar sayfanın içinde. İnternet bağlantısı gerekmez.
+2. **15×15 · Çıkmaz 53** haritasında mavi İz ile mor Rota’yı seç. İlk kavşakta hangisi sağa dönecek?
+3. Ok tuşlarıyla hamleleri incele. Boşluk tuşuyla yarışı oynatıp durdur. Tek bir duvarı değiştir ve yeniden dene.
 
-## Modeller nasıl karar veriyor?
+## 4.500 labirentte ne oldu?
 
-- [Tosun](kod/labirent.py) duvara toslaya toslaya adını aldı. 7×7 labirentlerde eğitilen bir Transformer. Bir sonraki yönü puanlıyor.
-- [Karma](kod/karma.py) farklı boyutlardan örneklerle eğitildi.
-- [İz](kod/iz.py) geçmiş hamlelerden gelen bilgiyi kullanıyor.
-- [Rota](kod/arayuz/rota.js) gözlenen haritayı bellekte tutuyor. Arama algoritması kodla yazıldı. Eşit uzunluktaki seçenekleri sıralamak için [öğrenilen katsayılar](kanit/rota/agirlik.json) kullanılıyor.
+| Model | Çıkışa ulaştı | En kısa yolu buldu | Yarışı kazandı |
+|---|---:|---:|---:|
+| İz | 4.162 | 2.163 | 103 |
+| Rota | 4.500 | 3.788 | 2.235 |
 
-[4.500 labirentlik deneyde](kanit/rota/yaris.csv) İz 4.162, Rota 4.500 kez çıkışa ulaştı. Rota bunların 3.788’inde en kısa yolu buldu. Sonuçlar bu deney kümesine ait. [Yöntem ve sınırlar](kanit/rota/README.md)
+2.162 yarış berabere bitti. İkisi de çıkarsa daha az hamle yapan kazanır. Haritalar çözülebilir ve iki modele aynı hamle sınırı uygulanır. Sonuçlar bu deney kümesiyle sınırlıdır.
 
-Tosun’un yedi eğitim aşaması aynı yeşil kareyle gösterilir. İz mavi, Karma eflatun, Rota mor daireyle işaretlenir. Renkler yarış sırasına göre değişmez.
+**143 nereden geliyor?** Rota’nın haritasını ve yol hesabını sabit tuttuk. Eşitlikte İz’in puanını kullandığımızda 3.645, öğrenilen sıralamayı kullandığımızda 3.788 en kısa çözüm elde ettik. Aradaki **net 143** farkın ölçüldüğü deney, İz’in tek başına kazandığı 103 yarıştan ayrıdır.
 
-| Model | Renk | Kod |
+[Yarış kayıtları](kanit/rota/yaris.csv) · [Eşitlik kontrolü](kanit/rota/esitlik-kontrol.csv) · [Yöntem ve sınırlar](kanit/rota/README.md)
+
+## Modeller
+
+| Renk | Model | Karar yöntemi |
 |---|---|---|
-| Tosun | Yeşil | `#007964` |
-| Karma | Eflatun | `#AD3587` |
-| İz | Mavi | `#125EB5` |
-| Rota | Mor | `#6145B4` |
+| Yeşil | [Tosun](kod/labirent.py) | 7×7 haritalarda eğitilen Transformer dört yönü puanlar. Yedi eğitim aşaması aynı renktedir. |
+| Eflatun | [Karma](kod/karma.py) | Aynı mimariyi farklı harita boyutlarıyla eğitir. |
+| Mavi | [İz](kod/iz.py) | Karma’nın çıktılarını ve geçmiş hamleleri kullanır. |
+| Mor | [Rota](kod/arayuz/rota.js) | Gözlenen haritada yol arar. Kalan eşitlikleri öğrenilen katsayılarla çözer. |
 
-## Kayıtları doğrula
+## Sonuçları doğrula
 
-Depo kökünde Python 3.12 ve Node.js 22 ile çalıştırabilirsin. Bu üç kontrol için PyTorch kurulumu gerekmez.
+Depo kökünde Python 3.12 ve Node.js 22 kullan. Bu kontroller için PyTorch gerekmez.
 
 ```sh
 python3 kod/bolum_kontrol.py
 node kod/arayuz/kontrol.cjs
 node kod/arayuz/rota_kontrol.cjs
+node kod/arayuz/rota_test.cjs
+node kod/arayuz/rota_esitlik_kontrol.cjs
 ```
 
-## Modeli Python ile dene
+## Modeli çalıştır ve tüm deneyleri denetle
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r kod/requirements.txt
 .venv/bin/python kod/dene.py haritam.txt
-.venv/bin/python kod/arayuz/derle.py
+.venv/bin/python tests/check.py
 ```
 
-Son komut tarayıcı uygulamasını kayıtlı ağırlıklardan yeniden oluşturur. Eğitim ve yarış betikleri kanit dizinindeki dosyaları değiştirebilir. Yeni deneyler için ayrı bir çalışma kopyası kullan.
+Windows’ta Python yolu `.venv\Scripts\python.exe`. Kendi 7×7 haritan için [örnekteki](haritam.txt) gibi tek bir S ve G kullan. Duvarları #, açık kareleri nokta ile göster.
+
+Testler mevcut kayıtları okur. Yeni bir eğitim çalıştıracaksan ayrı bir çalışma kopyası kullan. Eğitim betikleri kayıtlı ağırlıkları değiştirebilir. Arayüz testi ve paket oluşturma adımları [katkı rehberinde](CONTRIBUTING.md).
+
+## Lisans
+
+Bu depodaki kod, model ağırlıkları ve deney kayıtlarının tamamı [MIT lisansı](LICENSE) kapsamındadır.
