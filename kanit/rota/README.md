@@ -24,4 +24,13 @@ Bu 4.500 çözülebilir haritada İz 4.162, Rota 4.500 çıkış buldu. Rota iç
 
 ## Tekrarlama
 
-Bölüm kökünde mevcut Labirent.html ile node kod/arayuz/rota_egit.cjs çalıştırmak sıralama katsayılarını yeniden üretir. Python ortamında kod/arayuz/derle.py ile HTML yenilenir. Ardından node kod/arayuz/rota_test.cjs sonuçları üretir. node kod/arayuz/rota_kontrol.cjs görüş sınırını, belleği, bağlantısız örneği ve önceki İz kayıtlarını denetler.
+Depo kökünde aşağıdaki betikleri sırayla çalıştır. Hiçbiri deney kayıtlarını değiştirmez.
+
+```sh
+node kod/arayuz/rota_egit.cjs
+node kod/arayuz/rota_kontrol.cjs
+node kod/arayuz/rota_test.cjs
+node kod/arayuz/rota_esitlik_kontrol.cjs
+```
+
+Son kontrol [4.500 satırı](esitlik-kontrol.csv) ayrı ayrı doğrular. Aynı planlayıcıda son eşitliği İz puanı çözerse 3.645, öğrenilmiş sıralama çözerse 3.788 en kısa yol bulunur. Net fark 143. [Mimari ve kontroller](../../MIMARI.md)
