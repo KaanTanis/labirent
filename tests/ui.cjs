@@ -31,5 +31,22 @@ for (let index = 0; index < 10; index++) {
 }
 assert.equal(byId("decision").textContent, initial);
 assert.deepEqual(errors, []);
+const first = byId("model");
+const second = byId("second");
+const keys = ["0", "10", "100", "500", "1000", "2000", "3000", "karma", "iz", "rota"];
+for (const menu of [first, second])
+  assert.deepEqual(Array.from(menu.options, (o) => o.value), keys);
+assert.deepEqual([first.value, second.value], ["iz", "rota"]);
+for (const [a, b] of [["0", "3000"], ["3000", "0"], ["rota", "rota"], ["rota", "iz"]]) {
+  first.value = a;
+  first.dispatchEvent(new Event("change"));
+  second.value = b;
+  second.dispatchEvent(new Event("change"));
+  assert.deepEqual([first.value, second.value], [a, b]);
+  assert.notEqual(byId("legendA").textContent, byId("legendB").textContent);
+  assert.notEqual(first.style.color, second.style.color);
+  byId("next").click();
+}
+assert.deepEqual(errors, []);
 dom.window.close();
 console.log("10 örnek • ileri ve geri adım doğrulandı");

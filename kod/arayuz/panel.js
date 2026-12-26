@@ -41,19 +41,23 @@ function grid() {
   svg.setAttribute("viewBox", "0 0 " + W * 100 + " " + H * 100);
   board.append(svg);
 }
-for (const step of Object.keys(agirlik).filter((k) => /^\d+$/.test(k)))
-  $("model").add(
-    new Option(
-      "Tosun · " +
-        (step === "0"
-          ? "Eğitimsiz"
-          : Number(step).toLocaleString("tr-TR") + " güncelleme"),
+const models = new Map([
+  ...Object.keys(agirlik)
+    .filter((key) => /^\d+$/.test(key))
+    .map((step) => [
       step,
-    ),
-  );
-$("model").add(new Option("Karma", "karma"));
-$("model").add(new Option("İz", "iz"));
+      "Tosun · " + (step === "0" ? "Eğitimsiz" : Number(step).toLocaleString("tr-TR")),
+    ]),
+  ["karma", "Karma"],
+  ["iz", "İz"],
+  ["rota", "Rota"],
+]);
+const selectors = [$("model"), $("second")];
+for (const select of selectors) {
+  for (const [key, name] of models) select.add(new Option(name, key));
+}
 $("model").value = "iz";
+$("second").value = "rota";
 const x = (p) => (p % W) * 100 + 50,
   y = (p) => Math.floor(p / W) * 100 + 50;
 function line(a, color, dash, width) {
@@ -212,7 +216,7 @@ function draw() {
       ") scale(" +
       (overlap ? 0.8 : 1) +
       ')">' +
-      (labels[k] === "Tosun"
+      (labels[k].startsWith("Tosun")
         ? '<rect x="-25" y="-25" width="50" height="50" rx="9"'
         : '<circle r="26"') +
       ' fill="' +
@@ -326,7 +330,7 @@ function draw() {
     : "Bu konumdan görüş içinde ulaşılabilen " +
       active.tarama[t] +
       " kare tarandı. Çubuklar ham model puanlarını, ok uygulanan yönü gösterir.";
-  const planView = labels[focusId] === "Rota";
+  const planView = selectors[focusId].value === "rota";
   const branch = planView && p !== g ? opts : null;
   $("routes").hidden = !branch;
   $("scores").hidden = planView;
@@ -372,9 +376,9 @@ function draw() {
     (full
       ? "İlk çıkış kazanır. İkisi de tüm erişilebilir kareleri gezer. "
       : raw
-        ? $("second").value === "rota"
+        ? selectors[focusId].value === "rota"
           ? "Rota, İz’in puanlarını ve gördüğü haritayı kullanarak yol planlar. "
-          : $("second").value === "iz"
+          : selectors[focusId].value === "iz"
             ? "İz, her kareye ilk giriş yönünü hatırlar. Otomatik geri dönüş kapalı. "
             : "Duvar veya hamle sınırında durur. "
         : "Açık ve yeni yönler puana göre denenir. Yollar bitince geri dönülür. ") +
@@ -399,18 +403,13 @@ function restart() {
   stop();
   n = 0;
   const mode = $("mode").value;
-  const keys = [$("model").value, $("second").value];
+  const keys = selectors.map((select) => select.value);
   keys.forEach((key, i) => {
-    labels[i] =
-      key === "karma"
-        ? "Karma"
-        : key === "iz"
-          ? "İz"
-          : key === "rota"
-            ? "Rota"
-            : "Tosun";
-    colors[i] = palette[labels[i]];
-    const icon = labels[i] === "Tosun" ? "■" : "●";
+    const name = models.get(key);
+    labels[i] = keys[0] === keys[1] ? name + (i ? " (2)" : " (1)") : name;
+    const color = palette[name] || palette.Tosun;
+    colors[i] = i && color === colors[0] ? "#ad4800" : color;
+    const icon = name.startsWith("Tosun") ? "■" : "●";
     const legend = $(i ? "legendB" : "legendA").previousElementSibling;
     legend.textContent = icon;
     legend.style.color = colors[i];
@@ -563,15 +562,7 @@ $("examples").onchange = (e) => {
   change(m, true, Math.sqrt(m.length));
 };
 $("view").onchange = draw;
-$("model").onchange = () => {
-  if ($("model").value === $("second").value) $("second").value = "rota";
-  restart();
-};
-$("second").onchange = () => {
-  if ($("second").value === $("model").value)
-    $("model").value = $("second").value === "iz" ? "karma" : "iz";
-  restart();
-};
+for (const select of selectors) select.onchange = restart;
 $("ref").onchange = draw;
 function move(j) {
   stop();
