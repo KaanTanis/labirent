@@ -13,14 +13,30 @@ let map = maps[9],
   o,
   path;
 const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+const mobile = window.matchMedia?.("(max-width:800px),(max-height:500px) and (pointer:coarse)");
+const playback = $("run").parentElement;
+function arrange(editing = false) {
+  const compact = mobile?.matches;
+  document.body.classList.toggle("editing", editing);
+  board.inert = compact && !editing;
+  $("editMap").textContent = editing ? "Bitti" : "Düzenle";
+  $("editMap").setAttribute("aria-expanded", String(editing));
+  if (compact) $("scroll").after(playback, $("state"));
+  else $("method").after($("state"), playback);
+}
+$("editMap").onclick = () => arrange(!document.body.classList.contains("editing"));
+mobile?.addEventListener("change", () => arrange());
+arrange();
 let cells = [];
 function grid() {
   painted = "";
   board.replaceChildren();
   board.style.gridTemplateColumns = "repeat(" + W + ",1fr)";
   board.style.aspectRatio = W + "/" + H;
-  board.style.width = "min(100%," + (56 * W) / Math.max(W, H) + "vh)";
-  board.style.minWidth = W * 14 + 12 + "px";
+  board.style.gridTemplateRows = "repeat(" + H + ",minmax(0,1fr))";
+  const fit = (56 * W) / Math.max(W, H);
+  board.style.setProperty("--fit", fit + "vh");
+  board.style.setProperty("--stable-fit", fit + "svh");
   $("size").textContent = W + " × " + H;
   $("width").value = W;
   $("height").value = H;

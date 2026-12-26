@@ -49,10 +49,41 @@ footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-w
 @media(min-width:801px){.layout{align-items:start}main{width:min(1120px,96%)}}
 #model,#second{max-width:49%;width:49%;min-width:0;font-size:13px}
 #routes{display:grid;grid-template-columns:1fr 1fr;gap:5px}#routes[hidden]{display:none}#routes div{background:#f3f5f3;padding:6px 9px;font-size:13px;border-radius:7px}#routes .selected{background:color-mix(in srgb,var(--team) 9%,white);color:var(--team);font-weight:600}#routes .blocked{color:#aa451b;background:#fff2e7}
+#board{width:min(100%,var(--fit))}
+#editMap{display:none}
+@media(max-width:800px),(max-height:500px) and (pointer:coarse){
+  .layout{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+  header{padding-bottom:6px;margin-bottom:8px}
+  .title{flex-wrap:wrap}
+  .title .tools{width:100%}
+  #examples{flex:1;min-width:0}
+  #editMap{display:block;flex:0 0 auto;padding:6px 10px}
+  body:not(.editing) :is(#dimensions,#tools,#help,#clear){display:none}
+  body:not(.editing) #board{touch-action:pan-y pinch-zoom}
+  #scroll{max-height:none;overflow:visible;margin:6px 0 12px}
+  #board{min-width:0;width:min(100%,var(--fit));border:0;box-shadow:0 0 0 3px #162f33;border-radius:4px}
+  #board button{min-width:0;min-height:0}
+  #board button:not(.wall){box-shadow:inset 0 0 0 .35px #d3dcd3}
+  #tools{margin-bottom:12px}
+  .play{gap:5px;margin-bottom:8px}
+  .play button,.tools button,select,#editMap{min-height:44px}
+  .play button{min-width:44px;padding:6px}
+  #state{margin-bottom:8px;text-align:center}
+  .legend{gap:3px 10px;font-size:12px}
+  .legend>span:first-child{width:100%;text-align:center}
+  aside,aside section,.row{min-width:0}
+  aside section{grid-template-columns:minmax(0,1fr)}
+  #model,#second{flex:1;padding:6px 3px}
+  #teams button,#routes div{overflow-wrap:anywhere}
+  #decision{font-size:16px}
+  #choice{flex-shrink:0}
+  #dimensions input{font-size:16px}
+  @supports(height:1svh){#board{width:min(100%,var(--stable-fit))}}
+}
 </style>
 <main>
 <header><b>_kaan</b><small>003 &nbsp; / &nbsp; TRANSFORMER &nbsp; · &nbsp; <span id="size">7 × 7</span></small></header>
-<div class="row title"><h1>Labirent atölyesi</h1>
+<div class="row title"><h1>Labirent atölyesi</h1><button id="editMap" aria-expanded="false" aria-controls="dimensions tools">Düzenle</button>
 <div class="tools"><select id="examples" aria-label="Örnek labirent"><option>07 · İlk harita</option><option>07 · Tek duvar</option><option>01 · Ters yön</option><option>Son labirent</option><option>66 · Yeni rota</option><option>15×15 · Test 1</option><option>15×15 · Test 2</option><option>21×21 · Test 1</option><option>31×31 · Test 1</option><option>15×15 · Çıkmaz 53</option><option disabled>Özel çizim</option></select>
 <button id="random">Rastgele</button><button id="clear">Boş harita</button></div></div>
 <form id="dimensions">
@@ -515,14 +546,30 @@ let map = maps[9],
   o,
   path;
 const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+const mobile = window.matchMedia?.("(max-width:800px),(max-height:500px) and (pointer:coarse)");
+const playback = $("run").parentElement;
+function arrange(editing = false) {
+  const compact = mobile?.matches;
+  document.body.classList.toggle("editing", editing);
+  board.inert = compact && !editing;
+  $("editMap").textContent = editing ? "Bitti" : "Düzenle";
+  $("editMap").setAttribute("aria-expanded", String(editing));
+  if (compact) $("scroll").after(playback, $("state"));
+  else $("method").after($("state"), playback);
+}
+$("editMap").onclick = () => arrange(!document.body.classList.contains("editing"));
+mobile?.addEventListener("change", () => arrange());
+arrange();
 let cells = [];
 function grid() {
   painted = "";
   board.replaceChildren();
   board.style.gridTemplateColumns = "repeat(" + W + ",1fr)";
   board.style.aspectRatio = W + "/" + H;
-  board.style.width = "min(100%," + (56 * W) / Math.max(W, H) + "vh)";
-  board.style.minWidth = W * 14 + 12 + "px";
+  board.style.gridTemplateRows = "repeat(" + H + ",minmax(0,1fr))";
+  const fit = (56 * W) / Math.max(W, H);
+  board.style.setProperty("--fit", fit + "vh");
+  board.style.setProperty("--stable-fit", fit + "svh");
   $("size").textContent = W + " × " + H;
   $("width").value = W;
   $("height").value = H;

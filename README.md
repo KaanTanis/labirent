@@ -6,6 +6,8 @@ Bir kavşakta iki yol da aynı uzunlukta görünüyorsa hangisini seçersin? Bu 
 
 Her iki menüde de aynı 10 seçenek var. Tosun’un eğitimle nasıl değiştiğini görmek için bir tarafta **Tosun · Eğitimsiz**, diğer tarafta **Tosun · 3.000** seç. Aynı labirentte ilk kez nerede farklı bir yöne gittiklerine bak.
 
+Telefonda haritayı değiştirmek için **Düzenle**’ye dokun. İşin bitince **Bitti**’ye bas. Böylece haritanın üzerinden kaydırırken yanlışlıkla duvar çizmezsin. Yarış düğmeleri haritanın hemen altında.
+
 ## İlk deneyini yap
 
 1. [Labirent atölyesini](https://labirent.kaantanis.com/) aç veya depoyu indirip `Labirent.html` dosyasına çift tıkla. Ağırlıklar sayfanın içinde. İnternet bağlantısı gerekmez.
